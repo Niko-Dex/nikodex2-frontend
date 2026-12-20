@@ -52,5 +52,9 @@
         "node-machine-id": "^1.1.12",
         "svelte-captcha-enhance": "^1.2.3",
         "svelte-french-toast": "^2.0.0-alpha.0"
+    },
+    "allowScripts": {
+        "canvas@3.2.5": true,
+        "esbuild@0.28.2": true
     }
 }
