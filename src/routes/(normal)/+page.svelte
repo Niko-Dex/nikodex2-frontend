@@ -36,16 +36,12 @@
         pingProxy = (end - begin).toFixed(2);
     });
 
-    function replace_img(
-        ev: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement },
-    ) {
+    function replace_img(ev: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement }) {
         const elm = ev.target as HTMLImageElement;
         elm.src = elm.getAttribute("data-secsrc") ?? elm.src;
     }
 
-    let whenRefresh = $derived(
-        differenceInHours(data.notdRefreshAt, new Date()),
-    );
+    let whenRefresh = $derived(differenceInHours(data.notdRefreshAt, new Date()));
 </script>
 
 <MetaTags
@@ -56,43 +52,30 @@
     url="https://nikodex.net/"
 />
 
-<section
-    class="w-full h-screen relative flex flex-col justify-center items-center gap-4"
->
+<section class="w-full h-screen relative flex flex-col justify-center items-center gap-4">
     <div
-        style="background-image: url({Background}); background-position-y: {bg1Y *
-            0.5}px"
+        style="background-image: url({Background}); background-position-y: {bg1Y * 0.5}px"
         class="absolute -z-1 top-0 left-0 w-full h-full bg-no-repeat bg-cover bg-center no-antialias"
     ></div>
-    <h1 class="text-center bg-black h1-txt-size px-2">
-        Welcome to Nikodex v2!
-    </h1>
+    <h1 class="text-center bg-black h1-txt-size px-2">Welcome to Nikodex!</h1>
     <h1 class="h0-txt-size bg-black w-fit p-2 mx-4 text-center">
-        Explore the World of Nikosonas!
+        Explore the World of OneShot-sonas!
     </h1>
-    <p class="bg-black px-2 mx-4">
-        Like a PokeDex for Nikos (Gotta Catch 'Em All!)
-    </p>
+    <p class="bg-black px-2 mx-4">Like a PokeDex for OneShot-sonas (Gotta Catch 'Em All!)</p>
 </section>
 <section class="w-full relative flex justify-center p-4">
     <div class="max-w-[1200px] w-[1200px] flex flex-col gap-4">
         <h1 class="h1-txt-size">What <em>is</em> the Nikodex?</h1>
         <p>
-            Nikodex is a website documenting the custom Nikos (more known as
-            Nikosona's) that users in the OneShot Discord Server have created.
-            This website aims to explains each Nikosona, their backstory, lore,
-            creation, and abilities. Depending on the user, each ability might
-            be different.
+            Nikodex is a website documenting the custom "Sonas" of OneShot characters that the
+            OneShot Community have created. This website aims to explains each one of them, their
+            backstory, lore, creation, and abilities. Depending on the user, each ability might be
+            different.
         </p>
         <div class="flex gap-4 justify-end items-center">
             <p>Here are some Noiks. Click to pat them!</p>
             <button onclick={replace_img} class="hover:cursor-grab">
-                <img
-                    src={Img1}
-                    data-secsrc={Pat1}
-                    alt="niko_83c"
-                    class="no-antialias w-[96px]"
-                />
+                <img src={Img1} data-secsrc={Pat1} alt="niko_83c" class="no-antialias w-[96px]" />
             </button>
             <button onclick={replace_img} class="hover:cursor-grab">
                 <img
@@ -103,25 +86,17 @@
                 />
             </button>
             <button onclick={replace_img} class="hover:cursor-grab">
-                <img
-                    src={Img3}
-                    data-secsrc={Pat3}
-                    alt="en"
-                    class="no-antialias w-[96px]"
-                />
+                <img src={Img3} data-secsrc={Pat3} alt="en" class="no-antialias w-[96px]" />
             </button>
         </div>
-        <h1 class="h1-txt-size">
-            So, why <em>version 2</em>? Where is version 1?
-        </h1>
+        <h1 class="h1-txt-size">So, where is the <em>original</em> version?</h1>
         <p>
-            This version of the website was created to be the successor to the
-            previous Nikodex hosted on Wixsite. This new version offers a
-            cleaner design and an enhanced user experience for all users. You
-            can visit the Nikodex version 1 (Now left here for archival
-            purposes) at <a href="https://nikodex.wixsite.com/nikodex"
-                >https://nikodex.wixsite.com/nikodex</a
-            >
+            This version of the website was created to be the successor to the previous Nikodex
+            hosted on Wixsite. This new version offers a cleaner design and an enhanced user
+            experience for all users. You can visit the Nikodex version 1 (Now left here for
+            archival purposes) at <a href="https://nikodex.wixsite.com/nikodex">
+                https://nikodex.wixsite.com/nikodex
+            </a>
         </p>
     </div>
 </section>
@@ -130,29 +105,29 @@
     <div class="flex flex-col gap-4 max-w-[1200px] w-[1200px]">
         <h1 class="h1-txt-size">So what you're waiting for?!</h1>
         <p>
-            Explore all the Noiks the OSDS community has to offer at <em
-                >The Niko List</em
-            >
-            on the navigation bar above! You can read on the latest updates about
-            the Nikodex in <em>Blogs</em>, and join our Discord server at the
+            Explore all the OneShot-sonas the OneShot community has to offer at <em>
+                The Character List
+            </em>
+            on the navigation bar above! You can read on the latest updates about the Nikodex in
+            <em>Blogs</em>, and join our Discord server at the
             <em>Discord link</em> above.
         </p>
         <p>
-            Oh yeah! Did you know that the Nikodex now has <em>accounts</em>? A
-            Nikodex account grants you the ability to make a submission, edit
-            your current Nikosonas, and much more!
+            Oh yeah! Did you know that the Nikodex now has <em>accounts</em>? A Nikodex account
+            grants you the ability to make a submission, edit your current Characters, and much
+            more!
         </p>
     </div>
 </section>
 
 <section class="w-full relative flex justify-center p-4 bg-violet-600">
     <div class="flex flex-col gap-4 max-w-[1200px] w-[1200px]">
-        <h1 class="h1-txt-size">Noik of The Day</h1>
+        <h1 class="h1-txt-size">Character of The Day</h1>
         <p>
-            A random Noik is selected each day to be featured here. If your Noik
-            show up here, then be proud i guess lol :3
+            A random Character is selected each day to be featured here. If your Noik show up here,
+            then be proud i guess lol :3
         </p>
-        <p>New NoTD will be picked after {whenRefresh} hours.</p>
+        <p>New CoTD will be picked after {whenRefresh} hours.</p>
         <Card
             name={data.notd.name}
             id={data.notd.id}
@@ -180,10 +155,9 @@
             </div>
             <div class="flex flex-col justify-center items-center">
                 <h1 class="h1-txt-size">
-                    <a
-                        href="https://github.com/Niko-Dex/nikodex2-frontend/commit/{version}"
-                        >[{version.substring(0, 6)}]</a
-                    >
+                    <a href="https://github.com/Niko-Dex/nikodex2-frontend/commit/{version}">
+                        [{version.substring(0, 6)}]
+                    </a>
                 </h1>
                 <p>Front-end version</p>
             </div>

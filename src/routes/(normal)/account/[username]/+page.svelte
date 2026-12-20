@@ -41,9 +41,7 @@
         <div class="flex gap-4">
             <GoBackButton _class="w-fit">Go Back</GoBackButton>
             {#if data.currentUser?.id == data.requestedInformation.id}
-                <a class="btn text-nowrap w-fit flex gap-4 group" href="/account">
-                    Manage Account
-                </a>
+                <a class="btn text-nowrap w-fit flex gap-4 group" href="/account"> Manage </a>
             {/if}
         </div>
 
@@ -51,7 +49,7 @@
             <img
                 src={`/api/data/user/pfp?id=${data.requestedInformation.id}`}
                 alt="Profile picture of {data.requestedInformation.username}"
-                class="w-25 h-25 border-2 non-pixelated"
+                class="w-25 h-25 border-2"
                 fetchpriority="high"
             />
             {data.requestedInformation.username}
@@ -71,12 +69,16 @@
             <div class="flex flex-row gap-2 items-stretch">
                 <button
                     class={page == "noiks" ? "active btn w-full" : "btn w-full"}
-                    onclick={() => (page = "noiks")}>Noiks</button
+                    onclick={() => (page = "noiks")}
                 >
+                    Noiks
+                </button>
                 <button
                     class={page == "posts" ? "active btn w-full" : "btn w-full"}
-                    onclick={() => (page = "posts")}>Posts</button
+                    onclick={() => (page = "posts")}
                 >
+                    Posts
+                </button>
             </div>
 
             {#if page == "noiks"}

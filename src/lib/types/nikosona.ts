@@ -1,5 +1,8 @@
+import type { CharacterType } from "./characterDefinitions";
+
 export type Niko = {
     id: number;
+    type: CharacterType;
     name: string;
     author_name: string;
     full_desc: string;

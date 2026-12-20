@@ -8,6 +8,8 @@
     import PopupBox from "$lib/components/PopupBox.svelte";
     import type { User } from "$lib/types/user";
     import toast from "svelte-french-toast";
+    import { CharacterType } from "$lib/types/characterDefinitions";
+    import CharacterSelector from "$lib/components/CharacterSelector.svelte";
 
     let apiData: Niko[] = $state([]);
     let maxPages = $state(0);
@@ -33,9 +35,12 @@
     }
 
     async function saveEdit(row: (typeof apiData)[number]) {
-        const { author_id, description, full_desc, id, is_blacklisted, name, author_name } = row;
+        const { author_id, type, description, full_desc, id, is_blacklisted, name, author_name } =
+            row;
+
         const promise = api(`/api/data?id=${id}`, "PUT", {
             name,
+            type,
             description,
             full_desc,
             author_id,
@@ -162,6 +167,7 @@
 
         const data = {
             name: "placeholder",
+            type: CharacterType.Niko,
             full_desc: "placeholder",
             description: "placeholder",
             author_id: null,
@@ -200,8 +206,8 @@
 </script>
 
 <div class="xl:px-8 p-4 flex flex-col gap-4">
-    <h2 class="h2-txt-size">Noik Entries</h2>
-    <p>Database currently holding {totalCnt} entires.</p>
+    <h2 class="h2-txt-size">Character Entries</h2>
+    <p>Database currently holding {totalCnt} entries.</p>
     <div class="overflow-x-auto w-full flex flex-col gap-4 relative">
         <table
             class="table-auto text-left rtl:text-right bg-slate-800 text-gray-500 dark:text-gray-400 w-full"
@@ -211,6 +217,7 @@
             >
                 <tr>
                     <th class="px-3 py-2">ID</th>
+                    <th class="px-3 py-2">TYPE</th>
                     <th class="px-3 py-2">Name</th>
                     <th class="px-3 py-2">Image</th>
                     <th class="px-3 py-2">Author</th>
@@ -231,6 +238,14 @@
                             <span>{noik.id}</span>
                         </td>
                         <td class="px-3 py-2">
+                            <span>
+                                <CharacterSelector
+                                    bind:value={noik.type}
+                                    disabled={!editMode[noik.id]}
+                                />
+                            </span>
+                        </td>
+                        <td class="px-3 py-2">
                             <span class="lg:hidden">Name:</span>
                             <input
                                 type="text"
@@ -247,9 +262,9 @@
                                 bind:elm={editImage[noik.id]}
                                 min_width={200}
                             />
-                            <a href="/api/image?id={noik.id}" target="_blank" class="btn w-fit"
-                                >View image</a
-                            >
+                            <a href="/api/image?id={noik.id}" target="_blank" class="btn w-fit">
+                                View image
+                            </a>
                         </td>
                         <td class="px-3 py-2">
                             <span class="lg:hidden">Author:</span>
@@ -258,15 +273,17 @@
                                 disabled={!editMode[noik.id]}
                                 onclick={() => {
                                     editNSAuthorRowIdx = apiData.findIndex((u) => u.id === noik.id);
-                                }}>Edit</button
+                                }}
                             >
+                                Edit
+                            </button>
                             <p>
-                                <b
-                                    >{noik.author_name == "" ? "Unknown" : noik.author_name}
+                                <b>
+                                    {noik.author_name == "" ? "Unknown" : noik.author_name}
                                     {noik.author_id == undefined
                                         ? ""
-                                        : "(id " + noik.author_id + ")"}</b
-                                >
+                                        : "(id " + noik.author_id + ")"}
+                                </b>
                             </p>
                         </td>
                         <td class="px-3 py-2">
@@ -283,8 +300,7 @@
                             <textarea
                                 disabled={!editMode[noik.id]}
                                 bind:value={noik.full_desc}
-                                class="w-full min-w-[400px]"
-                            ></textarea>
+                                class="w-full min-w-[400px]"></textarea>
                         </td>
                         <td class="px-3 py-2">
                             <span class="lg:hidden">Abilities:</span>
@@ -293,8 +309,10 @@
                                 disabled={!editMode[noik.id]}
                                 onclick={() => {
                                     editAbilitiesRow = JSON.parse(JSON.stringify(noik));
-                                }}>Edit</button
+                                }}
                             >
+                                Edit
+                            </button>
                             <p>({noik.abilities.length} abilities)</p>
                         </td>
                         <td class="px-3 py-2">
@@ -313,27 +331,35 @@
                                         class="btn min-w-20"
                                         onclick={() => {
                                             startEdit(noik);
-                                        }}>Edit</button
+                                        }}
                                     >
+                                        Edit
+                                    </button>
                                     <button
                                         class="btn min-w-20"
                                         onclick={async () => {
                                             await deleteData(noik);
-                                        }}>Delete</button
+                                        }}
                                     >
+                                        Delete
+                                    </button>
                                 {:else}
                                     <button
                                         class="btn min-w-20"
                                         onclick={async () => {
                                             await saveEdit(noik);
-                                        }}>Save</button
+                                        }}
                                     >
+                                        Save
+                                    </button>
                                     <button
                                         class="btn min-w-20"
                                         onclick={() => {
                                             cancelEdit(noik);
-                                        }}>Cancel</button
+                                        }}
                                     >
+                                        Cancel
+                                    </button>
                                 {/if}
                             </div>
                         </td>
@@ -345,8 +371,10 @@
             class="btn lg:w-60 sticky left-0"
             onclick={async (ev) => {
                 await createData(ev);
-            }}>Add Entry</button
+            }}
         >
+            Add Entry
+        </button>
     </div>
     <PageChanger
         {maxPages}
@@ -369,14 +397,18 @@
                     class="btn min-w-20"
                     onclick={async () => {
                         await saveAbilitiesEdit();
-                    }}>Save</button
+                    }}
                 >
+                    Save
+                </button>
                 <button
                     class="btn min-w-20"
                     onclick={() => {
                         editAbilitiesRow = null;
-                    }}>Cancel</button
+                    }}
                 >
+                    Cancel
+                </button>
             </div>
         </div>
         <div class="overflow-x-auto flex flex-col gap-4">
@@ -411,8 +443,10 @@
                                                 1
                                             )[0].id ?? NaN
                                         );
-                                    }}>[Delete]</button
+                                    }}
                                 >
+                                    [Delete]
+                                </button>
                             </td>
                         </tr>
                     {/each}
@@ -426,8 +460,10 @@
                         name: "",
                         niko_id: editAbilitiesRow.id,
                     });
-                }}>Add Ability</button
+                }}
             >
+                Add Ability
+            </button>
         </div>
     </PopupBox>
 {/if}
@@ -443,8 +479,10 @@
                     class="btn min-w-20"
                     onclick={() => {
                         editNSAuthorRowIdx = NaN;
-                    }}>Cancel</button
+                    }}
                 >
+                    Cancel
+                </button>
             </div>
         </div>
         <div class="overflow-x-auto flex flex-col gap-4">
@@ -459,8 +497,10 @@
                     class="btn"
                     onclick={async () => {
                         await getCurrentUsers();
-                    }}>Search</button
+                    }}
                 >
+                    Search
+                </button>
             </div>
             {#each currentUsers as user (user.id)}
                 <button
@@ -504,8 +544,10 @@
                         } else {
                             toast.error("Failed to update author! No ID found for selected user.");
                         }
-                    }}>Submit</button
+                    }}
                 >
+                    Submit
+                </button>
             </div>
         </div>
     </PopupBox>

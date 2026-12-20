@@ -1,3 +1,4 @@
+import { characters } from "$lib/types/characterDefinitions";
 import type { Niko } from "$lib/types/nikosona";
 import { format } from "date-fns";
 import toast from "svelte-french-toast";
@@ -67,4 +68,13 @@ export function mobileCheck() {
             mobileVendor.substr(0, 4)
         )
     );
+}
+
+/**
+ * Fetches the name of the specified character type by an ENUM idx.
+ * @param idx Index
+ * @returns Name
+ */
+export function characterIdxToName(idx: number) {
+    return characters.find((pred) => pred.value == idx)?.name;
 }

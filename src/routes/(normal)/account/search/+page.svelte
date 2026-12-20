@@ -71,7 +71,7 @@
                 <img
                     src={`/api/data/user/pfp?id=${_userPart.id}`}
                     alt="Loading"
-                    class="w-16 h-16 non-pixelated group-hover:outline-2 group-hover:outline-white"
+                    class="w-16 h-16 group-hover:outline-2 group-hover:outline-white"
                     draggable="false"
                     fetchpriority="low"
                 />

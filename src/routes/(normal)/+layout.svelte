@@ -58,8 +58,9 @@
             viewBox="0 -960 960 960"
             width="32px"
             fill="#e3e3e3"
-            ><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" /></svg
         >
+            <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" />
+        </svg>
     </button>
     {#if showTitle}
         <div class="logo flex items-center w-[240px] max-w-full">
@@ -92,8 +93,10 @@
                 onclick={() => {
                     localStorage.setItem("seen_banner", banner.banner_identifier);
                     dismissedBanner = banner.banner_identifier;
-                }}><img src={CloseIcon} alt="close" class="w-4 h-4" /></a
+                }}
             >
+                <img src={CloseIcon} alt="close" class="w-4 h-4" />
+            </a>
         {/if}
     </div>
 {/if}
@@ -113,8 +116,10 @@
             <div>
                 <button
                     class="btn border-(--theme-color)"
-                    onclick={() => (bannerOpen = !bannerOpen)}>Close</button
+                    onclick={() => (bannerOpen = !bannerOpen)}
                 >
+                    Close
+                </button>
             </div>
         </div>
     </div>
@@ -130,9 +135,9 @@
     <div
         class="link gap-2 lg:gap-4 flex-shrink w-full flex-col lg:flex-row lg:justify-end flex lg:overflow-visible"
     >
-        <Link custom_class="flex-1 lg:flex-none border-(--theme-color)" href="/noik"
-            >The Niko List</Link
-        >
+        <Link custom_class="flex-1 lg:flex-none border-(--theme-color)" href="/noik">
+            The Character List
+        </Link>
         <Link custom_class="flex-1 lg:flex-none" href="/blog">Blog</Link>
         <Link custom_class="flex-1 lg:flex-none" href="/posts">Posts</Link>
         <hr class="lg:hidden" />
@@ -228,9 +233,9 @@
 <footer class="bg-white text-black p-4 flex justify-between items-center gap-4">
     <div>
         <p>
-            The Nikodex v2 - A project created by the <a href="https://github.com/Niko-Dex"
-                >Nikodex contributors</a
-            > on GitHub. Est. 2025
+            The Nikodex v2 - A project created by the <a href="https://github.com/Niko-Dex">
+                Nikodex contributors
+            </a> on GitHub. Est. 2025
         </p>
         <div>
             <a href="/tos">[Terms of Service]</a>
@@ -256,9 +261,9 @@
                     </li>
                     <li>
                         Terminus TTF font used in the website is licensed under the SIL Open Font
-                        License, downloaded from <a href="https://files.ax86.net/terminus-ttf/"
-                            >https://files.ax86.net/terminus-ttf/</a
-                        >
+                        License, downloaded from <a href="https://files.ax86.net/terminus-ttf/">
+                            https://files.ax86.net/terminus-ttf/
+                        </a>
                     </li>
                     <li>
                         Svelte, TailwindCSS, along with a few libraries and dependencies, were used

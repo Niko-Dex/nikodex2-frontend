@@ -5,6 +5,7 @@
     import Squares from "$lib/assets/images/components/nohand.png";
     import toast from "svelte-french-toast";
     import PopupBox from "./PopupBox.svelte";
+    import { characterIdxToName } from "$lib/helper/helper";
 
     const maxAbilitiesChar = 100;
     const maxAbilitiesCnt = 5;
@@ -24,6 +25,7 @@
 
     let {
         name = "",
+        type,
         author = "",
         short_desc = "",
         description = "",
@@ -132,8 +134,10 @@
                                 success: "Your Noik is gone... 3:",
                                 error: (e) => `Failure while deleting Noik! ${e.error}`,
                             });
-                        }}>Yes</button
+                        }}
                     >
+                        Yes
+                    </button>
                     <button class="btn" onclick={() => (deleteRequested = false)}>No</button>
                 </div>
             </div>
@@ -172,8 +176,10 @@
                             if (editModal) {
                                 editModal.setAbilities(abilities);
                             }
-                        }}>✐ Edit</button
+                        }}
                     >
+                        ✐ Edit
+                    </button>
                     <button
                         class="btn text-center group flex flex-row justify-center gap-2 items-center"
                         onclick={() => {
@@ -197,11 +203,16 @@
             <h2 class="h2-txt-size w-fit">{name}</h2>
             <p class="wrap-anywhere"><em>"{short_desc}"</em></p>
             <p>
+                Type: <span class="bg-white text-black w-fit p-1">
+                    {characterIdxToName(type)}
+                </span>
+            </p>
+            <p>
                 By:
                 {#if author_id != undefined}
-                    <a class="bg-white text-black w-fit px-1 break-all" href={author_link}
-                        >{author}</a
-                    >
+                    <a class="bg-white text-black w-fit px-1 break-all" href={author_link}>
+                        {author}
+                    </a>
                 {:else if author != ""}
                     <span class="bg-white text-black px-1 break-all">{author}</span>
                 {:else}
