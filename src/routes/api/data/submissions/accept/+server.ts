@@ -30,6 +30,7 @@ export const POST: RequestHandler = async ({ request, fetch, cookies }) => {
         const {
             submission_id,
             name,
+            type,
             description,
             author,
             full_desc,
@@ -38,6 +39,7 @@ export const POST: RequestHandler = async ({ request, fetch, cookies }) => {
         }: {
             submission_id: number;
             name: string;
+            type: number;
             description: string;
             author: string;
             full_desc: string;
@@ -57,6 +59,7 @@ export const POST: RequestHandler = async ({ request, fetch, cookies }) => {
             },
             body: JSON.stringify({
                 name: name,
+                type: type,
                 description: description,
                 author: author,
                 full_desc: full_desc,

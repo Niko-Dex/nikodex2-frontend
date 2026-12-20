@@ -1,6 +1,5 @@
 <script lang="ts">
-    let { is_blacklisted = $bindable() }: { is_blacklisted: boolean } =
-        $props();
+    let { is_blacklisted = $bindable() }: { is_blacklisted: boolean } = $props();
 </script>
 
 <div>
@@ -14,6 +13,6 @@
         <p>Do Not Allow Pats?</p>
     </div>
     <p>
-        <em>This will not allow any user to pat your Noik.</em>
+        <em>This will not allow any user to patpat!</em>
     </p>
 </div>

@@ -1,6 +1,7 @@
 import { env } from "$env/dynamic/private";
 import { fail } from "@sveltejs/kit";
 import type { Actions } from "./$types";
+import { characterIdxToName } from "$lib/helper/helper";
 
 export const actions = {
     default: async ({ fetch, cookies, request }) => {
@@ -22,7 +23,7 @@ export const actions = {
         } else {
             const formData = new FormData();
             formData.append("title", "Submission");
-            formData.append("msg", "A new Niko was submitted! More info on dashboard!");
+            formData.append("msg", "A new Character was submitted! More info on dashboard!");
             formData.append("fields[n]", "4");
             formData.append("fields[0]", `Name;${data.get("name")}`);
             formData.append("fields[1]", `Desc;${data.get("description")}`);

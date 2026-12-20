@@ -240,6 +240,7 @@
                         <td class="px-3 py-2">
                             <span>
                                 <CharacterSelector
+                                    characterSelector={true}
                                     bind:value={noik.type}
                                     disabled={!editMode[noik.id]}
                                 />

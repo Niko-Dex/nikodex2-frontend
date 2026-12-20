@@ -45,7 +45,7 @@
 </script>
 
 <MetaTags
-    description="Nikodex is a fan-made project aims to document all the Nikosonas that users in the OneShot Discord Server have created!"
+    description="Nikodex is a fan-made project aims to document all the custom Sonas that the OneShot Community has created!"
     title="The Nikodex"
     image="https://github.com/Niko-Dex/nikodex2-frontend/blob/main/src/lib/assets/images/logo.png?raw=true"
     type="website"
@@ -129,6 +129,7 @@
         </p>
         <p>New CoTD will be picked after {whenRefresh} hours.</p>
         <Card
+            type={data.notd.type}
             name={data.notd.name}
             id={data.notd.id}
             abilities={data.notd.abilities}

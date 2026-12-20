@@ -76,5 +76,5 @@ export function mobileCheck() {
  * @returns Name
  */
 export function characterIdxToName(idx: number) {
-    return characters.find((pred) => pred.value == idx)?.name;
+    return characters.find((pred) => pred.value == idx)!;
 }

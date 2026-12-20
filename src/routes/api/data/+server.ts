@@ -47,7 +47,7 @@ export async function POST({ request, fetch, cookies }) {
 
         if (res.ok) {
             const reqJson = JSON.parse(reqText);
-            await auditNiko(reqJson, "A Niko was created!");
+            await auditNiko(reqJson, "A Character was created!");
         }
 
         return res;
@@ -71,7 +71,7 @@ export async function PUT({ request, fetch, cookies }) {
 
         if (res.ok) {
             const reqJson = JSON.parse(reqText);
-            await auditNiko(reqJson, "A Niko got updated!");
+            await auditNiko(reqJson, "A Character got updated!");
         }
 
         return res;
@@ -93,7 +93,7 @@ export async function DELETE({ request, fetch, cookies }) {
         if (res.ok) {
             const clone = res.clone();
             const resJson = await clone.json();
-            await auditNiko(resJson, "A Niko got deleted..");
+            await auditNiko(resJson, "A Character got deleted..");
         }
 
         return res;

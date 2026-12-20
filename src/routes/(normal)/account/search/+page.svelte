@@ -48,8 +48,8 @@
         style="background-image: url({Background})"
         class="absolute -z-1 top-0 left-0 w-full h-full bg-no-repeat bg-cover bg-center no-antialias bg-fixed"
     ></div>
-    <div class="max-w-[1200px] w-[1200px] flex flex-col gap-4 min-h-screen">
-        <h1 class="h1-txt-size">The User Listo!</h1>
+    <div class="max-w-300 w-300 flex flex-col gap-4 min-h-screen">
+        <h1 class="h1-txt-size">The User List'o!</h1>
         <p>Look through all the cool listings, woah!</p>
         <em>Click on a user to see them :3</em>
         <div class="w-full flex flex-row gap-4">

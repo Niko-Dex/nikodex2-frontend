@@ -34,6 +34,11 @@ export const enum CharacterType {
  */
 export const characters: Array<CharacterDefiniton> = [
     {
+        name: "Everything",
+        img: "all",
+        value: CharacterType.Unspecified,
+    },
+    {
         name: "Niko",
         img: "niko",
         value: CharacterType.Niko,

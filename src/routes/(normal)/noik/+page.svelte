@@ -135,7 +135,14 @@
                 <option value="name_ascending">Sort by: name ascending</option>
                 <option value="name_descending">Sort by: name descending</option>
             </select>
-            <CharacterSelector bind:value={characterOpt} />
+            <CharacterSelector
+                onSearchChanged={async (idx: number) => {
+                    characterOpt = idx;
+
+                    await getData();
+                }}
+                bind:value={characterOpt}
+            />
         </div>
         {#if dataLoaded}
             <CardContainer>
@@ -151,6 +158,8 @@
                         is_blacklisted={data.is_blacklisted}
                         author_id={data.author_id}
                     />
+                {:else}
+                    <em>No characters found! 3:</em>
                 {/each}
             </CardContainer>
         {:else if dataErr}

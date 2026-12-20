@@ -80,7 +80,7 @@
                 </h1>
             </div>
             <Link href={resolve("/(normal)/account/(main)")}>Personal Info</Link>
-            <Link href={resolve("/(normal)/account/(main)/noik")}>Nikos :3</Link>
+            <Link href={resolve("/(normal)/account/(main)/noik")}>Characters :3</Link>
             <Link href={resolve("/(normal)/account/(main)/submissions")}>Submissions</Link>
             <Link href={resolve("/(normal)/account/(main)/posts")}>Posts</Link>
             <Link href={resolve("/(normal)/account/(main)/comments")}>Comments</Link>

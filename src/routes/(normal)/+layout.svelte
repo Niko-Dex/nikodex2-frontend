@@ -172,7 +172,9 @@
         <DropdownMenu
             custom_class="justify-between"
             title={currentUser?.username || "Accounts"}
-            btn_img={ProfilePictureIcon}
+            btn_img={currentUser == undefined
+                ? ProfilePictureIcon
+                : `/api/data/user/pfp?id=${currentUser.id}`}
             width={320}
         >
             <div class="flex flex-row items-center gap-2 md:gap-4">
@@ -190,27 +192,27 @@
                 </h1>
             </div>
             {#if currentUser}
-                <a class="btn w-full" href="/account/{currentUser.username}">
+                <a class="btn w-full" href={resolve("/account/{currentUser.username}")}>
                     <p class="w-full">Profile</p>
                 </a>
-                <a class="btn w-full" href="/account/">
+                <a class="btn w-full" href={resolve("/account/")}>
                     <p class="w-full">Manage Account</p>
                 </a>
             {:else}
-                <a class="btn w-full" href="/account/login">
+                <a class="btn w-full" href={resolve("/account/login")}>
                     <p class="w-full">Login</p>
                 </a>
-                <a class="btn w-full" href="/account/signup">
+                <a class="btn w-full" href={resolve("/account/signup")}>
                     <p class="w-full">Signup</p>
                 </a>
             {/if}
             <hr />
             {#if currentUser?.account_type === AccountType.ADMIN}
-                <a class="btn w-full" href="/admin/">
+                <a class="btn w-full" href={resolve("/admin/")}>
                     <p class="w-full">Admin Dashboard</p>
                 </a>
             {/if}
-            <a class="btn w-full" href="/account/search">
+            <a class="btn w-full" href={resolve("/account/search")}>
                 <p class="w-full">Search for Accounts</p>
             </a>
             {#if currentUser}
@@ -247,17 +249,17 @@
             <div class="pl-8">
                 <ul class="list-disc">
                     <li>
-                        Background for the Home page, the Niko List page, the Blog page, the Submit
-                        page, and the Error page, along with the Niko sprites, are taken from the
-                        game OneShot and OneShot WME. All rights for these media belong to
+                        Background for the Home page, the Character List page, the Blog page, the
+                        Submit page, and the Error page, along with the Niko sprites, are taken from
+                        the game OneShot and OneShot WME. All rights for these media belong to
                         Nightmargin.
                     </li>
                     <li>
-                        All Nikosonas belong to their respective owners and artists. We, the Nikodex
-                        team, are very grateful to be able to document all of the Nikosonas listed
-                        on the website. All Nikosonas are, and will be fully credited when you
-                        submit one. If you'd like to edit or remove an entry, you can do so through
-                        Nikodex's Discord server, located at the top.
+                        All Characters belong to their respective owners and artists. We, the
+                        Nikodex team, are very grateful to be able to document all of the Characters
+                        listed on the website. All Characters are, and will be fully credited when
+                        you submit one. If you'd like to edit or remove an entry, you can do so
+                        through the account settings.
                     </li>
                     <li>
                         Terminus TTF font used in the website is licensed under the SIL Open Font

@@ -1,13 +1,11 @@
 <script lang="ts">
-    import { api, performAction } from "$lib/helper/helper";
+    import { api, characterIdxToName, performAction } from "$lib/helper/helper";
     import type { Submission } from "$lib/types/submission";
     import { onMount } from "svelte";
     let currentSubmissions = $state<Submission[]>([]);
 
     async function getAllPendingSubmissions() {
-        const promise = api("/api/data/submissions").then(
-            (data) => (currentSubmissions = data),
-        );
+        const promise = api("/api/data/submissions").then((data) => (currentSubmissions = data));
 
         await performAction(promise, {
             loading: "Loading Submissions...",
@@ -18,7 +16,7 @@
 
     async function removeSubmission(id: number) {
         const promise = api(`/api/data/submissions?id=${id}`, "DELETE").then(
-            getAllPendingSubmissions,
+            getAllPendingSubmissions
         );
 
         await performAction(promise, {
@@ -30,12 +28,11 @@
 
     async function acceptSubmission(submission: Submission) {
         const action = async () => {
-            const userData = await api(
-                `/api/data/user/userid?id=${submission.user_id}`,
-            );
+            const userData = await api(`/api/data/user/userid?id=${submission.user_id}`);
 
             await api("/api/data/submissions/accept", "POST", {
                 submission_id: submission.id,
+                type: submission.type,
                 name: submission.name,
                 description: submission.description,
                 author: userData.username,
@@ -70,6 +67,7 @@
             >
                 <tr>
                     <th class="px-3 py-2">ID</th>
+                    <th class="px-3 py-2">TYPE</th>
                     <th class="px-3 py-2">USER ID</th>
                     <th class="px-3 py-2">IMAGE</th>
                     <th class="px-3 py-2">IS PATTABLE</th>
@@ -87,6 +85,10 @@
                         <td class="px-3 py-2">
                             <span class="lg:hidden">ID:</span>
                             <span>{currentSubmission.id}</span>
+                        </td>
+                        <td class="px-3 py-2">
+                            <span class="lg:hidden">TYPE:</span>
+                            <span>{characterIdxToName(currentSubmission.type).name}</span>
                         </td>
                         <td class="px-3 py-2">
                             <span class="lg:hidden">User ID:</span>
@@ -124,22 +126,21 @@
                                     onclick={async () => {
                                         if (
                                             confirm(
-                                                "Are you sure you want to delete this submission?",
+                                                "Are you sure you want to delete this submission?"
                                             )
                                         ) {
-                                            await removeSubmission(
-                                                currentSubmission.id,
-                                            );
+                                            await removeSubmission(currentSubmission.id);
                                         }
-                                    }}>Delete</button
+                                    }}
                                 >
+                                    Delete
+                                </button>
                                 <button
                                     class="btn min-w-20"
-                                    onclick={async () =>
-                                        await acceptSubmission(
-                                            currentSubmission,
-                                        )}>Accept</button
+                                    onclick={async () => await acceptSubmission(currentSubmission)}
                                 >
+                                    Accept
+                                </button>
                             </div>
                         </td>
                     </tr>

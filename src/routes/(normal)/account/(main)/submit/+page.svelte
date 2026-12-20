@@ -4,9 +4,11 @@
     import toast from "svelte-french-toast";
     import FileUpload from "$lib/components/FileUpload.svelte";
     import AllowPatsComponent from "$lib/components/AllowPatsComponent.svelte";
+    import CharacterSelector from "$lib/components/CharacterSelector.svelte";
 
     let name = $state("");
     let desc = $state("");
+    let charType = $state(0);
     let full_desc = $state("");
     let is_blacklisted = $state(false);
 
@@ -19,17 +21,13 @@
 </script>
 
 <svelte:head>
-    <title>Submit a Niko!!</title>
+    <title>Submit a Character!!</title>
 </svelte:head>
 
 <div class="flex flex-col gap-4">
-    <h2 class="h2-txt-size">Submit a Nikosona Form</h2>
+    <h2 class="h2-txt-size">Submit a OneShot-sona</h2>
 
-    <form
-        class="min-w-full flex flex-col gap-2"
-        enctype="multipart/form-data"
-        method="POST"
-    >
+    <form class="min-w-full flex flex-col gap-2" enctype="multipart/form-data" method="POST">
         <div>
             <label for="name">Name</label>
             <input
@@ -40,6 +38,10 @@
                 bind:value={name}
                 required
             />
+        </div>
+        <div>
+            <label for="type">Character Type</label>
+            <CharacterSelector bind:value={charType} characterSelector={true} className="w-full" />
         </div>
         <div>
             <label for="description">Description</label>
@@ -59,8 +61,7 @@
                 class="min-w-full"
                 name="full_desc"
                 bind:value={full_desc}
-                required
-            ></textarea>
+                required></textarea>
         </div>
         <AllowPatsComponent bind:is_blacklisted />
         <div>

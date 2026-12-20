@@ -5,7 +5,8 @@
     import Squares from "$lib/assets/images/components/nohand.png";
     import toast from "svelte-french-toast";
     import PopupBox from "./PopupBox.svelte";
-    import { characterIdxToName } from "$lib/helper/helper";
+    import { resolve } from "$app/paths";
+    import CardCharacterType from "./CardCharacterType.svelte";
 
     const maxAbilitiesChar = 100;
     const maxAbilitiesCnt = 5;
@@ -130,9 +131,9 @@
                             });
 
                             toast.promise(deletionFetch, {
-                                loading: "Deleting this Noik...",
-                                success: "Your Noik is gone... 3:",
-                                error: (e) => `Failure while deleting Noik! ${e.error}`,
+                                loading: "Deleting this Character...",
+                                success: "Your Character is gone... 3:",
+                                error: (e) => `Failure while deleting Character! ${e.error}`,
                             });
                         }}
                     >
@@ -147,6 +148,7 @@
 
 <EditModal
     {id}
+    {type}
     {name}
     description={short_desc}
     full_desc={description}
@@ -165,8 +167,8 @@
         <div class="img flex flex-col gap-2 bg-black">
             <NikoImage {id} {name} {author} {is_blacklisted}></NikoImage>
 
-            <a class="btn text-center" href={`/noik/${id}`}>Expand</a>
-            <a class="btn text-center" href={`/twm/${id}`}>TWM View</a>
+            <a class="btn text-center" href={resolve(`/noik/${id}`)}>Expand</a>
+            <a class="btn text-center" href={resolve(`/twm/${id}`)}>TWM View</a>
             {#if edit_allow}
                 <div class="grid grid-cols-2 gap-2">
                     <button
@@ -202,11 +204,7 @@
             </p>
             <h2 class="h2-txt-size w-fit">{name}</h2>
             <p class="wrap-anywhere"><em>"{short_desc}"</em></p>
-            <p>
-                Type: <span class="bg-white text-black w-fit p-1">
-                    {characterIdxToName(type)}
-                </span>
-            </p>
+            <CardCharacterType {type} />
             <p>
                 By:
                 {#if author_id != undefined}

@@ -10,6 +10,7 @@
     import type { Post } from "$lib/types/post";
     import GoBackButton from "$lib/components/GoBackButton.svelte";
     import { AccountType } from "$lib/types/user";
+    import { resolve } from "$app/paths";
     let { data }: PageProps = $props();
     let userNoiks: Niko[] = $state([]);
     let userPosts: Post[] = $state([]);
@@ -37,11 +38,13 @@
         style="background-image: url({Background})"
         class="absolute -z-1 top-0 left-0 w-full h-full bg-no-repeat bg-cover bg-center no-antialias bg-fixed"
     ></div>
-    <div class="max-w-[1200px] w-[1200px] flex flex-col gap-4 min-h-screen">
+    <div class="max-w-300 w-300 flex flex-col gap-4 min-h-screen">
         <div class="flex gap-4">
             <GoBackButton _class="w-fit">Go Back</GoBackButton>
             {#if data.currentUser?.id == data.requestedInformation.id}
-                <a class="btn text-nowrap w-fit flex gap-4 group" href="/account"> Manage </a>
+                <a class="btn text-nowrap w-fit flex gap-4 group" href={resolve("/account")}>
+                    Manage
+                </a>
             {/if}
         </div>
 
@@ -71,7 +74,7 @@
                     class={page == "noiks" ? "active btn w-full" : "btn w-full"}
                     onclick={() => (page = "noiks")}
                 >
-                    Noiks
+                    Characters
                 </button>
                 <button
                     class={page == "posts" ? "active btn w-full" : "btn w-full"}
@@ -83,12 +86,13 @@
 
             {#if page == "noiks"}
                 {#if userNoiks.length == 0}
-                    <p class="text-center h2-txt-size">no noiks! 3:</p>
+                    <p class="text-center h2-txt-size">no chars! 3:</p>
                 {:else}
-                    <h2 class="h2-txt-size">Noiks ({userNoiks.length}):</h2>
+                    <h2 class="h2-txt-size">Characters ({userNoiks.length}):</h2>
                     <CardContainer>
                         {#each userNoiks as _apiData (_apiData.id)}
                             <Card
+                                type={_apiData.type}
                                 id={_apiData.id}
                                 author={_apiData.author_name}
                                 name={_apiData.name}
