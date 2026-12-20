@@ -17,9 +17,9 @@ export const actions = {
             },
         });
         if (!res.ok) {
-            const text = await res.text();
+            const text = await res.json();
             console.log(`backend error! ${res.status}: ${text}`);
-            return fail(res.status, { msg: text, error: true });
+            return fail(res.status, { msg: text["error"], error: true });
         } else {
             const formData = new FormData();
             formData.append("title", "Submission");
