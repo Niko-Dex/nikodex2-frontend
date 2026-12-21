@@ -11,9 +11,10 @@
     import { onMount } from "svelte";
     import toast from "svelte-french-toast";
 
-    let dataLoaded = $state(false);
-    let dataErr = $state(false);
+    let isDataLoaded = $state(false);
+    let hasErrorFromData = $state(false);
     let apiData: Niko[] = $state([]);
+    let countData = $state(0);
     let maxPages = $state(1);
     let currentPage = $state(1);
     let searchQuery = $state("");
@@ -37,28 +38,29 @@
     async function getData() {
         if (currentPage < 1 || currentPage > maxPages) return;
 
-        dataLoaded = false;
-        dataErr = false;
+        isDataLoaded = false;
+        hasErrorFromData = false;
 
         try {
             const data = await api(
                 `/api/data/page?page=${currentPage}&sort_by=${orderingOpt}&char_type=${characterOpt}`
             );
             apiData = data.map(mapping);
-            dataLoaded = true;
+            isDataLoaded = true;
         } catch (err) {
             toast.error((err as Error).message);
-            dataErr = true;
+            hasErrorFromData = true;
         }
     }
 
     async function getMaxPages() {
         try {
             const data = await api(`/api/data/count`);
-            maxPages = Math.ceil(Number(data) / 14.0);
+            countData = Number(data);
+            maxPages = Math.ceil(countData / 14.0);
         } catch (err) {
             toast.error((err as Error).message);
-            dataErr = true;
+            hasErrorFromData = true;
         }
     }
 
@@ -66,16 +68,16 @@
         if (searchQuery.length === 0) return;
 
         currentPage = 1;
-        dataLoaded = false;
-        dataErr = false;
+        isDataLoaded = false;
+        hasErrorFromData = false;
 
         try {
             const data = await api(`/api/data/name?name=${searchQuery}`);
             apiData = data.map(mapping);
-            dataLoaded = true;
+            isDataLoaded = true;
         } catch (err) {
             toast.error((err as Error).message);
-            dataErr = true;
+            hasErrorFromData = true;
         }
     }
 
@@ -103,7 +105,7 @@
         style="background-image: url({Background})"
         class="absolute -z-1 top-0 left-0 w-full h-full bg-no-repeat bg-cover bg-center no-antialias bg-fixed"
     ></div>
-    <div class="max-w-[1200px] w-[1200px] flex flex-col gap-4 min-h-screen">
+    <div class="max-w-300 w-300 flex flex-col gap-4 min-h-screen">
         <h1 class="h1-txt-size">The Character List!</h1>
         <p><em>click on any of the characters to patpat! :3</em></p>
 
@@ -144,7 +146,11 @@
                 bind:value={characterOpt}
             />
         </div>
-        {#if dataLoaded}
+        {#if countData == 0}
+            <p class="text-center">
+                <em>oops, nothing here yet :c</em>
+            </p>
+        {:else if isDataLoaded}
             <CardContainer>
                 {#each apiData as data (data.id)}
                     <Card
@@ -162,7 +168,7 @@
                     <em>No characters found! 3:</em>
                 {/each}
             </CardContainer>
-        {:else if dataErr}
+        {:else if hasErrorFromData}
             <p class="text-center">
                 <em>
                     woops! something has gone wrong while connecting to the API server :83c... check
@@ -182,5 +188,5 @@
         currentPage = page;
         await getData();
     }}
-    disabled={!dataLoaded || dataErr}
+    disabled={!isDataLoaded || hasErrorFromData}
 />

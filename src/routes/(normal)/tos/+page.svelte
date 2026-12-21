@@ -3,7 +3,7 @@
         style="background-image: url({Background})"
         class="absolute -z-1 top-0 left-0 w-full h-full bg-no-repeat bg-cover bg-center no-antialias bg-fixed"
     ></div> -->
-    <div class="max-w-[1200px] w-[1200px] flex flex-col gap-4 min-h-screen">
+    <div class="max-w-300 w-300 flex flex-col gap-4 min-h-screen">
         <h1 class="h1-txt-size">The Nikodex v2's Terms of Service</h1>
 
         <p>

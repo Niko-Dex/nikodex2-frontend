@@ -64,7 +64,7 @@
     <p class="bg-black px-2 mx-4">Like a PokeDex for OneShot-sonas (Gotta Catch 'Em All!)</p>
 </section>
 <section class="w-full relative flex justify-center p-4">
-    <div class="max-w-[1200px] w-[1200px] flex flex-col gap-4">
+    <div class="max-w-300 w-300 flex flex-col gap-4">
         <h1 class="h1-txt-size">What <em>is</em> the Nikodex?</h1>
         <p>
             Nikodex is a website documenting the custom "Sonas" of OneShot characters that the
@@ -102,7 +102,7 @@
 </section>
 
 <section class="w-full relative flex justify-center p-4 bg-yellow-600">
-    <div class="flex flex-col gap-4 max-w-[1200px] w-[1200px]">
+    <div class="flex flex-col gap-4 max-w-300 w-300">
         <h1 class="h1-txt-size">So what you're waiting for?!</h1>
         <p>
             Explore all the OneShot-sonas the OneShot community has to offer at <em>
@@ -121,7 +121,7 @@
 </section>
 
 <section class="w-full relative flex justify-center p-4 bg-violet-600">
-    <div class="flex flex-col gap-4 max-w-[1200px] w-[1200px]">
+    <div class="flex flex-col gap-4 max-w-300 w-300">
         <h1 class="h1-txt-size">Character of The Day</h1>
         <p>
             A random Character is selected each day to be featured here. If your Noik show up here,
@@ -142,7 +142,7 @@
 </section>
 
 <section class="w-full relative flex justify-center p-4 bg-blue-800">
-    <div class="flex flex-col gap-4 max-w-[1200px] w-[1200px]">
+    <div class="flex flex-col gap-4 max-w-300 w-300">
         <h1 class="h1-txt-size">Current Status</h1>
         <div
             style="--md: repeat(auto-fit, minmax(240px, 1fr)); --normal: repeat(auto-fit, minmax(120px, 1fr));"

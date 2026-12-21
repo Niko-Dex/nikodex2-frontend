@@ -7,12 +7,14 @@
     import type { Niko } from "$lib/types/nikosona";
     let loaded = $state(false);
     let apiData: Niko[] = $state([]);
+    let countData = $state(0);
     let { data }: PageProps = $props();
 
     async function refetchNikos() {
         loaded = false;
 
         apiData = await fetchNikos(data.currentUser?.id ?? -1);
+        countData = apiData.length;
         loaded = true;
     }
 
@@ -23,7 +25,11 @@
 
 <div class="flex flex-col gap-4">
     <h2 class="h2-txt-size">Your Character{apiData.length > 1 ? "s!" : "!"}</h2>
-    {#if loaded}
+    {#if countData == 0}
+        <p>
+            <em>oops, nothing here yet :c</em>
+        </p>
+    {:else if loaded}
         <CardContainer>
             {#each apiData as data (data.id)}
                 <Card

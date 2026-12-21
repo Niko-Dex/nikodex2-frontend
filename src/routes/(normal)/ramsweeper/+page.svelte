@@ -691,7 +691,7 @@
 {#if ready && achievementShow}
     <div class="fixed w-screen h-screen top-0 left-0 z-5 bg-black/75 flex justify-center">
         <div
-            class="border-4 border-(--theme-color) p-4 bg-black flex gap-4 max-w-[1200px] sm:mx-8 my-auto overflow-auto max-h-screen w-full flex-col"
+            class="border-4 border-(--theme-color) p-4 bg-black flex gap-4 max-w-300 sm:mx-8 my-auto overflow-auto max-h-screen w-full flex-col"
         >
             <div class="flex justify-between items-center flex-col sm:flex-row">
                 <h1 class="h1-txt-size">Achievements</h1>

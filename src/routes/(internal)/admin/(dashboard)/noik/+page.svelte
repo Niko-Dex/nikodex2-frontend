@@ -301,7 +301,8 @@
                             <textarea
                                 disabled={!editMode[noik.id]}
                                 bind:value={noik.full_desc}
-                                class="w-full min-w-[400px]"></textarea>
+                                class="w-full min-w-[400px]"
+                            ></textarea>
                         </td>
                         <td class="px-3 py-2">
                             <span class="lg:hidden">Abilities:</span>
@@ -414,7 +415,7 @@
         </div>
         <div class="overflow-x-auto flex flex-col gap-4">
             <table
-                class="table-auto text-left rtl:text-right bg-slate-800 text-gray-500 dark:text-gray-400 w-full max-w-[1200px]"
+                class="table-auto text-left rtl:text-right bg-slate-800 text-gray-500 dark:text-gray-400 w-full max-w-300"
             >
                 <thead
                     class="text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"

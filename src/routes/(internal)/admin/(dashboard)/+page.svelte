@@ -34,7 +34,7 @@
     });
 </script>
 
-<div class="xl:px-8 p-4 w-full flex flex-col gap-2 lg:gap-4 max-w-[1200px] m-auto">
+<div class="xl:px-8 p-4 w-full flex flex-col gap-2 lg:gap-4 max-w-300 m-auto">
     <h1 class="h1-txt-size">Welcome, {username}!</h1>
     <p><em>[{description}]</em></p>
     <p>
