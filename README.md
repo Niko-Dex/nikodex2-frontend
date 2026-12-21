@@ -1,4 +1,4 @@
-# onedex-frontend
+# nikodex2-frontend
 
 This repository contain the front-end for the Onedex. This is what the user will see and interact when the user visit the website.
 
@@ -21,7 +21,7 @@ As listed above, the Onedex is split into two "spaces": the user space, where ev
 
 ## Dependecies
 
-To setup the frontend for Onedex v2, you will need:
+To setup the frontend for Onedex, you will need:
 
 - NodeJS (>=24)
 - A Cloudflare account
