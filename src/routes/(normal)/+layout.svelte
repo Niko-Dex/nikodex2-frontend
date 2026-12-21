@@ -24,7 +24,7 @@
     import { AccountType } from "$lib/types/user";
 
     let { children, data }: LayoutProps = $props();
-    let banner: Banner = data.banner;
+    let banner: Banner = $derived(data.banner);
 
     beforeNavigate(() => {
         navBarOpen = false;
@@ -63,13 +63,13 @@
         </svg>
     </button>
     {#if showTitle}
-        <div class="logo flex items-center w-[240px] max-w-full">
-            <a href="/">
+        <div class="logo flex items-center w-60 max-w-full">
+            <a href={resolve("/")}>
                 <img
                     src={logo}
                     alt="Logo"
                     style="--shadow: 2px 2px red"
-                    class="max-w-full w-[240px] hover:drop-shadow-(--shadow) transition duration-100 non-pixelated"
+                    class="max-w-full w-60 hover:drop-shadow-(--shadow) transition duration-100 non-pixelated"
                 />
             </a>
         </div>
@@ -127,13 +127,13 @@
 <nav
     class="bg-black lg:sticky transition duration-200 overflow-auto lg:overflow-visible fixed top-0 left-0 w-[320px] max-w-full h-screen border-(--theme-color) border-r-4 p-4 pr-6 flex flex-col gap-4 z-3 lg:w-full lg:h-auto lg:justify-between lg:flex-row lg:px-4 lg:py-2 lg:border-b-4 lg:border-r-0 {navBarOpen
         ? 'translate-x-0'
-        : 'translate-x-[-100%] lg:translate-x-0'}"
+        : '-translate-x-full lg:translate-x-0'}"
 >
     <div class="flex flex-row gap-4">
         {@render nav()}
     </div>
     <div
-        class="link gap-2 lg:gap-4 flex-shrink w-full flex-col lg:flex-row lg:justify-end flex lg:overflow-visible"
+        class="link gap-2 lg:gap-4 shrink w-full flex-col lg:flex-row lg:justify-end flex lg:overflow-visible"
     >
         <Link custom_class="flex-1 lg:flex-none border-(--theme-color)" href="/noik">
             The Character List
@@ -152,7 +152,7 @@
             <div class="flex flex-wrap gap-4 justify-center overflow-auto">
                 {#each Theme.colors as color (color.name)}
                     <button
-                        class="btn p-2 lg:max-w-[120px] w-full flex justify-center items-center flex-col"
+                        class="btn p-2 lg:max-w-30 w-full flex justify-center items-center flex-col"
                         onclick={() => {
                             document.body.style.setProperty("--theme-color", color.color);
                             localStorage.setItem("color", color.color);
@@ -245,7 +245,7 @@
             </a> on GitHub. Est. 2025
         </p>
         <div>
-            <a href="/tos">[Terms of Service]</a>
+            <a href={resolve("/(normal)/tos")}>[Terms of Service]</a>
             <a href="https://github.com/Niko-Dex/nikodex2-frontend">[Source code]</a>
         </div>
 
@@ -281,7 +281,7 @@
         </details>
     </div>
     <div>
-        <a href="/ramsweeper" class="block w-[64px] h-[64px]">
+        <a href={resolve("/(normal)/ramsweeper")} class="block w-16 h-16">
             <img src={Baa} alt="Baaaaa" width="64" height="64" class="no-antialias" />
         </a>
     </div>

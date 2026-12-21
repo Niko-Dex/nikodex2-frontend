@@ -75,18 +75,13 @@
         <div class="flex gap-4 justify-end items-center">
             <p>Here are some Noiks. Click to pat them!</p>
             <button onclick={replace_img} class="hover:cursor-grab">
-                <img src={Img1} data-secsrc={Pat1} alt="niko_83c" class="no-antialias w-[96px]" />
+                <img src={Img1} data-secsrc={Pat1} alt="niko_83c" class="no-antialias w-24" />
             </button>
             <button onclick={replace_img} class="hover:cursor-grab">
-                <img
-                    src={Img2}
-                    data-secsrc={Pat2}
-                    alt="niko_pancakes"
-                    class="no-antialias w-[96px]"
-                />
+                <img src={Img2} data-secsrc={Pat2} alt="niko_pancakes" class="no-antialias w-24" />
             </button>
             <button onclick={replace_img} class="hover:cursor-grab">
-                <img src={Img3} data-secsrc={Pat3} alt="en" class="no-antialias w-[96px]" />
+                <img src={Img3} data-secsrc={Pat3} alt="en" class="no-antialias w-24" />
             </button>
         </div>
         <h1 class="h1-txt-size">So, where is the <em>original</em> version?</h1>

@@ -42,9 +42,9 @@
     style="--default: 100%; --md: 240px calc(100% - 240px);"
 >
     <nav
-        class="bg-black md:sticky transition duration-200 fixed top-0 left-0 w-[280px] max-w-full h-screen border-(--theme-color) border-r-4 p-4 flex flex-col gap-4 z-3 {navBarOpen
+        class="bg-black md:sticky transition duration-200 fixed top-0 left-0 w-70 max-w-full h-screen border-(--theme-color) border-r-4 p-4 flex flex-col gap-4 z-3 {navBarOpen
             ? 'translate-x-0'
-            : 'translate-x-[-100%] md:translate-x-0'}"
+            : '-translate-x-full md:translate-x-0'}"
     >
         <div class="flex flex-row gap-4">
             {@render nav()}

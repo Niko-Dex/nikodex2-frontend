@@ -614,7 +614,7 @@
         <label>
             Presets
             <select
-                class="min-w-[48px] w-full p-2 border-1"
+                class="min-w-12 w-full p-2 border"
                 bind:value={selectedPreset}
                 disabled={gameState.haveClickFirst}
             >
@@ -629,7 +629,7 @@
             Width
             <input
                 type="number"
-                class="min-w-[48px] w-full p-2"
+                class="min-w-12 w-full p-2"
                 bind:value={settings.w}
                 disabled={selectedPreset != "custom"}
             />
@@ -638,7 +638,7 @@
             Height
             <input
                 type="number"
-                class="min-w-[48px] w-full p-2"
+                class="min-w-12 w-full p-2"
                 bind:value={settings.h}
                 disabled={selectedPreset != "custom"}
             />
@@ -647,7 +647,7 @@
             Rams
             <input
                 type="number"
-                class="min-w-[48px] w-full p-2"
+                class="min-w-12 w-full p-2"
                 bind:value={settings.b}
                 disabled={selectedPreset != "custom"}
             />
@@ -742,7 +742,7 @@
         class="fixed w-screen h-screen top-0 left-0 z-5 bg-black/75 flex justify-center no-antialias"
     >
         <div
-            class="border-4 border-(--theme-color) p-4 bg-black flex gap-4 max-w-[480px] sm:mx-8 my-auto overflow-auto max-h-screen w-full flex-col"
+            class="border-4 border-(--theme-color) p-4 bg-black flex gap-4 max-w-120 sm:mx-8 my-auto overflow-auto max-h-screen w-full flex-col"
         >
             <h1 class="h1-txt-size">Select an action</h1>
             <div class="flex gap-4 flex-wrap">

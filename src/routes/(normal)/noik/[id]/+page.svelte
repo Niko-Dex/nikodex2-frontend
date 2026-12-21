@@ -33,7 +33,7 @@
         class="absolute -z-1 top-0 left-0 w-full h-full bg-no-repeat bg-cover bg-center no-antialias bg-fixed"
     ></div>
     <div
-        class="max-w-full w-[800px] flex flex-col gap-4 min-h-screen bg-black border-4 border-(--theme-color) p-4"
+        class="max-w-full w-200 flex flex-col gap-4 min-h-screen bg-black border-4 border-(--theme-color) p-4"
     >
         <div class="flex flex-row gap-4 items-center">
             <GoBackButton>Go Back</GoBackButton>

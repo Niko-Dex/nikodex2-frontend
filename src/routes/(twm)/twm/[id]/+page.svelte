@@ -47,33 +47,21 @@
     style="background-image: url({Background});"
     class="w-screen h-screen flex justify-center items-center bg no-antialias"
 >
-    <div class="w-[640px] h-[480px] relative">
-        <div class="absolute z-2 top-[0px] w-full flex flex-col items-center">
-            <img
-                alt="The World Machine's screen"
-                src={BaseTV}
-                class="no-antialias w-[280px]"
-            />
+    <div class="w-160 h-120 relative">
+        <div class="absolute z-2 top-0 w-full flex flex-col items-center">
+            <img alt="The World Machine's screen" src={BaseTV} class="no-antialias w-70" />
         </div>
-        <div class="absolute z-1 top-[0px] w-full flex flex-col items-center">
-            <img
-                alt="static"
-                src={Static3}
-                class="no-antialias w-2xs opacity-75 h-[248px]"
-            />
+        <div class="absolute z-1 top-0 w-full flex flex-col items-center">
+            <img alt="static" src={Static3} class="no-antialias w-2xs opacity-75 h-62" />
         </div>
-        <div class="absolute z-0 top-[140px] w-full flex flex-col items-center">
-            <img
-                alt="The Entity (TWM)"
-                src={Entity}
-                class="no-antialias w-4xs brightness-300"
-            />
+        <div class="absolute z-0 top-35 w-full flex flex-col items-center">
+            <img alt="The Entity (TWM)" src={Entity} class="no-antialias w-4xs brightness-300" />
         </div>
-        <div class="z-2 absolute top-[270px] w-full flex flex-col items-center">
+        <div class="z-2 absolute top-67.5 w-full flex flex-col items-center">
             <img
                 alt="Dialogue Balloon"
                 src={Dialogue}
-                class="absolute top-[32px] no-antialias"
+                class="absolute top-8 no-antialias"
                 bind:clientWidth={ballon_w}
                 bind:clientHeight={ballon_h}
             />
@@ -86,16 +74,13 @@
                 <img alt="Nikosona" src={apiData.img_link} style="max-height: {ballon_h - 24}px; max-width: {ballon_h - 24}px;">
             </div> -->
             <div
-                class="relative z-3 top-[42px] flex flex-row"
+                class="relative z-3 top-10.5 flex flex-row"
                 style="overflow: auto; width: calc({ballon_w}px - 22px); height: calc({ballon_h}px - 20px);"
             >
-                <text
-                    class="text-left w-[75%] shrink overflow-y-scroll! whitespace-pre-line"
+                <text class="text-left w-[75%] shrink overflow-y-scroll! whitespace-pre-line"
                     >{apiData.description}.</text
                 >
-                <div
-                    class="w-[25%] h-[100%] max-h-[100%] flex justify-end items-center"
-                >
+                <div class="w-[25%] h-full max-h-full flex justify-end items-center">
                     <img
                         class="relative no-antialias w-auto h-full"
                         style=""
@@ -104,7 +89,7 @@
                     />
                 </div>
             </div>
-            <div class="absolute z-5 top-[160px]">
+            <div class="absolute z-5 top-40">
                 <p class="text-left" style="min-width: {ballon_w}px;">
                     Created by {apiData.author}
                 </p>

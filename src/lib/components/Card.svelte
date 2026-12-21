@@ -161,7 +161,7 @@
 <div class="w-full card">
     <div
         class="border-4 border-(--theme-color) p-4 bg-black flex gap-4 max-w-full w-full flex-col md:flex-row {!full_expand
-            ? 'lg:max-w-[640px]'
+            ? 'lg:max-w-160'
             : ''}"
     >
         <div class="img flex flex-col gap-2 bg-black">
@@ -224,7 +224,7 @@
             <p class="bg-white text-black w-fit px-1">Abilities:</p>
             <ul class="list-disc list-inside">
                 {#each shortenedAbilities as ability, idx (idx)}
-                    <li class="break-words">{ability.name}</li>
+                    <li class="wrap-break-word">{ability.name}</li>
                 {:else}
                     <li><em>[undetermined]</em></li>
                 {/each}
