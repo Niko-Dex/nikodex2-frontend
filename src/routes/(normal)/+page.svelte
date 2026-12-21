@@ -124,8 +124,8 @@
     <div class="flex flex-col gap-4 max-w-300 w-300">
         <h1 class="h1-txt-size">Character of The Day</h1>
         <p>
-            A random Character is selected each day to be featured here. If your Noik show up here,
-            then be proud i guess lol :3
+            A random Character is selected each day to be featured here. If your character show up
+            here, then be proud i guess lol :3
         </p>
         <p>New CoTD will be picked after {whenRefresh} hours.</p>
         <Card
