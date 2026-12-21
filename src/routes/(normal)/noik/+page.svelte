@@ -94,7 +94,7 @@
 
 <MetaTags
     description="It's exactly what the title stated lol."
-    title="The Nikodex // The Character List!"
+    title="The Onedex // The Character List!"
     image="https://github.com/Niko-Dex/nikodex2-frontend/blob/main/src/lib/assets/images/logo.png?raw=true"
     type="website"
     url="https://nikodex.net/noik"

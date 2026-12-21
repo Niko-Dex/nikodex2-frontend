@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { NikodexComment } from "$lib/types/comment";
+    import type { Onedex } from "$lib/types/comment";
     import toast from "svelte-french-toast";
     import type { PageProps } from "./$types";
     import { onMount } from "svelte";
@@ -8,13 +8,11 @@
     let { data }: PageProps = $props();
 
     let isLoading = $state(false);
-    let apiData: NikodexComment[] = $state([]);
+    let apiData: Onedex[] = $state([]);
     async function getData() {
         isLoading = true;
         try {
-            apiData = await api(
-                `/api/data/comments/userid?user_id=${data.currentUser?.id}`,
-            );
+            apiData = await api(`/api/data/comments/userid?user_id=${data.currentUser?.id}`);
         } catch (e) {
             toast.error((e as Error).message);
         } finally {

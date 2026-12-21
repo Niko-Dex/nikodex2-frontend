@@ -73,8 +73,8 @@
 </script>
 
 <MetaTags
-    description="The posts of the community of the Nikodex!"
-    title="The Nikodex // Posts"
+    description="The posts of the community of the Onedex!"
+    title="The Onedex // Posts"
     image="https://github.com/Niko-Dex/nikodex2-frontend/blob/main/src/lib/assets/images/logo.png?raw=true"
     type="website"
     url="https://nikodex.net/posts"

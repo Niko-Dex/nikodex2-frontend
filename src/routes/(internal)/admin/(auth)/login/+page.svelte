@@ -23,13 +23,9 @@
 </svelte:head>
 
 <div class="flex justify-center items-center w-screen h-screen">
-    <form
-        onsubmit={submit}
-        method="post"
-        class="min-w-80 flex flex-col gap-6 max-w-[420px] m-4"
-    >
+    <form onsubmit={submit} method="post" class="min-w-80 flex flex-col gap-6 max-w-[420px] m-4">
         <div class="flex flex-col justify-center items-center gap-2">
-            <img src={Logo} alt="Nikodex Logo" />
+            <img src={Logo} alt="Onedex Logo" />
             <h1 class="h1-txt-size">Admin Login</h1>
         </div>
         <div class="field flex flex-col gap-2">

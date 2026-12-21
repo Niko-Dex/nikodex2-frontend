@@ -13,7 +13,7 @@
 </script>
 
 <svelte:head>
-    <title>Nikodex Login!</title>
+    <title>Onedex Login!</title>
 </svelte:head>
 
 <section class="w-full relative flex justify-center items-center min-h-screen">
@@ -58,9 +58,7 @@
             <h1>Captcha</h1>
             <Turnstile siteKey={env["PUBLIC_TURNSTILE_SITE_KEY"] ?? ""} />
         </div>
-        <button disabled={isProcessing} type="submit" class="btn"
-            >Sign In</button
-        >
+        <button disabled={isProcessing} type="submit" class="btn">Sign In</button>
         <a class="" href="/account/signup">Don't have an account?</a>
     </form>
 </section>

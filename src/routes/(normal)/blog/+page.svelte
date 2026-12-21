@@ -32,7 +32,7 @@
 
 <MetaTags
     description="Does anyone even read this -.-"
-    title="The Nikodex // Blogs"
+    title="The Onedex // Blogs"
     image="https://github.com/Niko-Dex/nikodex2-frontend/blob/main/src/lib/assets/images/logo.png?raw=true"
     type="website"
     url="https://nikodex.net/blog"

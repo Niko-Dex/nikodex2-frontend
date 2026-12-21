@@ -30,7 +30,7 @@
 </script>
 
 <svelte:head>
-    <title>NikoDex - {data.requestedInformation.username}</title>
+    <title>Onedex - {data.requestedInformation.username}</title>
 </svelte:head>
 
 <section class="w-full relative flex justify-center p-4">

@@ -1,6 +1,7 @@
 <script lang="ts">
     import Background from "$lib/assets/images/page/account/library.png";
     import { Turnstile } from "svelte-turnstile";
+    import { resolve } from "$app/paths";
     import toast from "svelte-french-toast";
     import type { PageProps } from "./$types";
     import { env } from "$env/dynamic/public";
@@ -18,7 +19,7 @@
 </script>
 
 <svelte:head>
-    <title>Nikodex Signup</title>
+    <title>Onedex Signup</title>
 </svelte:head>
 
 <section class="w-full relative flex justify-center items-center min-h-screen">
@@ -79,11 +80,11 @@
         <label class="flex items-center gap-4">
             <input type="checkbox" name="agree_tok" required bind:checked={acceptedToS} />
             <span>
-                I agree to be a good kbity when using the Nikodex :3 (aka you agree to the
-                <a href="/tos">Terms of Service</a> of the Nikodex)
+                I agree to be a good kbity when using the Onedex :3 (aka you agree to the
+                <a href={resolve("/tos")}>Terms of Service</a> of the Onedex)
             </span>
         </label>
         <button disabled={isProcessing} type="submit" class="btn">Sign up</button>
-        <a href="/account/login">Want to log in?</a>
+        <a href={resolve("/account/login")}>Want to log in?</a>
     </form>
 </section>

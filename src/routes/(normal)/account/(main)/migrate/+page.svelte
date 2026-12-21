@@ -41,9 +41,7 @@
                     author_name: d["author_name"],
                     full_desc: d["full_desc"],
                     description: d["description"],
-                    abilities: d["abilities"].map(
-                        (v: { name: string }) => v.name,
-                    ),
+                    abilities: d["abilities"].map((v: { name: string }) => v.name),
                     id: d["id"],
                     author_id: d["author_id"],
                     is_blacklisted: d["is_blacklisted"],
@@ -56,10 +54,7 @@
 
     async function postRequest() {
         let formData = new FormData();
-        formData.append(
-            "user_id",
-            data.currentUser?.id.toString() ?? "unknown",
-        );
+        formData.append("user_id", data.currentUser?.id.toString() ?? "unknown");
         formData.append("username", data.currentUser?.username ?? "unknown");
         formData.append("discord_id", data.discord_id);
         formData.append("discord_username", data.discord_username);
@@ -81,9 +76,7 @@
 </script>
 
 {#if searchOpen}
-    <div
-        class="fixed w-screen h-screen top-0 left-0 z-5 bg-black/75 flex justify-center"
-    >
+    <div class="fixed w-screen h-screen top-0 left-0 z-5 bg-black/75 flex justify-center">
         <div
             class="border-4 border-(--theme-color) p-4 bg-black flex gap-4 mx-8 my-auto max-h-full overflow-y-auto relative"
         >
@@ -96,10 +89,7 @@
                         onchange={async () => await getSearchData()}
                         bind:value={searchQuery}
                     />
-                    <button
-                        class="btn"
-                        onclick={async () => await getSearchData()}
-                        >Search..</button
+                    <button class="btn" onclick={async () => await getSearchData()}>Search..</button
                     >
                 </div>
                 <div class="flex flex-col gap-2">
@@ -114,9 +104,7 @@
                     {/each}
                 </div>
                 <div class="sticky bottom-0">
-                    <button class="btn w-full" onclick={() => closeSearch()}
-                        >Close</button
-                    >
+                    <button class="btn w-full" onclick={() => closeSearch()}>Close</button>
                 </div>
             </div>
         </div>
@@ -130,20 +118,14 @@
     {:else}
         <div class="flex justify-between items-center gap-4">
             <h2 class="h2-txt-size">Migrate from Discord Form</h2>
-            <a
-                class="btn w-fit flex flex-row items-center gap-4"
-                href="/api/discord_auth/logout"
-            >
+            <a class="btn w-fit flex flex-row items-center gap-4" href="/api/discord_auth/logout">
                 Sign out of Discord
             </a>
         </div>
         <p>
             Logged in as <em>{data.discord_username}</em> on Discord
         </p>
-        <p>
-            Make a request the NikoDex Dev team to move your Nikos to your
-            Nikodex account here!
-        </p>
+        <p>Make a request the Onedex Dev team to move your Nikos to your Onedex account here!</p>
         <div class="flex flex-col gap-2">
             {#each nikosList as niko (niko.id)}
                 <NikoSmallCard
@@ -160,8 +142,6 @@
         <div>
             <button class="btn" onclick={() => openSearch()}>Add Niko</button>
         </div>
-        <button class="btn" onclick={async () => await postRequest()}
-            >Submit!</button
-        >
+        <button class="btn" onclick={async () => await postRequest()}>Submit!</button>
     {/if}
 </div>

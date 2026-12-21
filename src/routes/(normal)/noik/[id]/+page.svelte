@@ -22,7 +22,7 @@
 
 <MetaTags
     description="A creation of {data.noikData.author_name}!"
-    title="The Nikodex // {data.noikData.name}"
+    title="The Onedex // {data.noikData.name}"
     image={absolute(resolve(`/api/embed/nikosonas/${data.noikData.id}`))}
     type="website"
     url="https://nikodex.net/noik/{data.noikData.id}"

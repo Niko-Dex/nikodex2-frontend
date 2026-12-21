@@ -1,24 +1,27 @@
-# nikodex2-frontend
+# onedex-frontend
 
-This repository contain the front-end for the Nikodex. This is what the user will see and interact when the user visit the website.
+This repository contain the front-end for the Onedex. This is what the user will see and interact when the user visit the website.
+
+> [!NOTE]
+> This project has been renamed to Onedex as request by the community. Some part of this documentation may still refer to it by it's old name of Nikodex.
 
 ## Overview
 
-The main part of the frontend for the Nikodex is structured as follows:
+The main part of the frontend for the Onedex is structured as follows:
 
-- `/`: the homepage for the Nikodex, containing informations about the site (user space) (visible to everyone)
+- `/`: the homepage for the website, containing informations about the site (user space) (visible to everyone)
     - `/noik`: the Niko list, for showcasing the Nikosonas the community have created.
-    - `/blog`: the Nikodex's blogs, for displaying informations or updates published by the site's Admin.
-    - `/posts`: the Nikodex's community posts page, for displaying posts made by the community. Where it also contains comments made by other users.
+    - `/blog`: the Onedex's blogs, for displaying informations or updates published by the site's Admin.
+    - `/posts`: the Onedex's community posts page, for displaying posts made by the community. Where it also contains comments made by other users.
     - `/account`: this is the account page for a user.
-- `/admin`: the homepage for the Admin of the Nikodex, containing the status for the website (admin space) (hidden to normal users, requires authentication)
+- `/admin`: the homepage for the Admin of the Onedex, containing the status for the website (admin space) (hidden to normal users, requires authentication)
     - `/admin/login`: the login page for Admin to authenticate themselves (this is also where unauthenticated users will be redirected to)
 
-As listed above, the Nikodex is split into two "spaces": the user space, where everyone can access, and the admin space, where only user with an Admin account can access. Informations on how to create or manage Admin accounts can be found in the README for the `nikodex2-backend`.
+As listed above, the Onedex is split into two "spaces": the user space, where everyone can access, and the admin space, where only user with an Admin account can access. Informations on how to create or manage Admin accounts can be found in the README for the `nikodex2-backend`.
 
 ## Dependecies
 
-To setup the frontend for Nikodex v2, you will need:
+To setup the frontend for Onedex v2, you will need:
 
 - NodeJS (>=24)
 - A Cloudflare account
@@ -102,7 +105,7 @@ npm run dev -- --open
 
 > Follow the same steps from 1 to 2 in the [Building and running development build](#building-and-running-development-build)
 
-3. Create a production version of the Nikodex's frontend:
+3. Create a production version of the Onedex's frontend:
 
 ```sh
 npm run build
@@ -114,7 +117,7 @@ npm run build
 npm run preview
 ```
 
-or run the production build of Nikodex with
+or run the production build of Onedex with
 
 ```sh
 node --env-file=.env build
@@ -122,6 +125,6 @@ node --env-file=.env build
 
 ## License
 
-The frontend component for the Nikodex is licensed under the 3-clause BSD license. This license is applied to all commits made before, during, and after the commit which apply this license.
+The frontend component for the Onedex (previously Nikodex) is licensed under the 3-clause BSD license. This license is applied to all commits made before, during, and after the commit which apply this license.
 
 <small>rainwater is cute kbity</small>

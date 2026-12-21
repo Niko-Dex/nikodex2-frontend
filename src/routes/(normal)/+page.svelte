@@ -45,8 +45,8 @@
 </script>
 
 <MetaTags
-    description="Nikodex is a fan-made project aims to document all the custom Sonas that the OneShot Community has created!"
-    title="The Nikodex"
+    description="Onedex is a fan-made project aims to document all the custom Sonas that the OneShot Community has created!"
+    title="The Onedex"
     image="https://github.com/Niko-Dex/nikodex2-frontend/blob/main/src/lib/assets/images/logo.png?raw=true"
     type="website"
     url="https://nikodex.net/"
@@ -57,7 +57,7 @@
         style="background-image: url({Background}); background-position-y: {bg1Y * 0.5}px"
         class="absolute -z-1 top-0 left-0 w-full h-full bg-no-repeat bg-cover bg-center no-antialias"
     ></div>
-    <h1 class="text-center bg-black h1-txt-size px-2">Welcome to Nikodex!</h1>
+    <h1 class="text-center bg-black h1-txt-size px-2">Welcome to Onedex!</h1>
     <h1 class="h0-txt-size bg-black w-fit p-2 mx-4 text-center">
         Explore the World of OneShot-sonas!
     </h1>
@@ -65,9 +65,9 @@
 </section>
 <section class="w-full relative flex justify-center p-4">
     <div class="max-w-300 w-300 flex flex-col gap-4">
-        <h1 class="h1-txt-size">What <em>is</em> the Nikodex?</h1>
+        <h1 class="h1-txt-size">What <em>is</em> the Onedex?</h1>
         <p>
-            Nikodex is a website documenting the custom "Sonas" of OneShot characters that the
+            Onedex is a website documenting the custom "Sonas" of OneShot characters that the
             OneShot Community have created. This website aims to explains each one of them, their
             backstory, lore, creation, and abilities. Depending on the user, each ability might be
             different.
@@ -103,14 +103,13 @@
             Explore all the OneShot-sonas the OneShot community has to offer at <em>
                 The Character List
             </em>
-            on the navigation bar above! You can read on the latest updates about the Nikodex in
+            on the navigation bar above! You can read on the latest updates about the Onedex in
             <em>Blogs</em>, and join our Discord server at the
             <em>Discord link</em> above.
         </p>
         <p>
-            Oh yeah! Did you know that the Nikodex now has <em>accounts</em>? A Nikodex account
-            grants you the ability to make a submission, edit your current Characters, and much
-            more!
+            Oh yeah! Did you know that the Onedex now has <em>accounts</em>? A Onedex account grants
+            you the ability to make a submission, edit your current Characters, and much more!
         </p>
     </div>
 </section>

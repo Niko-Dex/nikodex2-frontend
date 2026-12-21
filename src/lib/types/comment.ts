@@ -1,4 +1,4 @@
-export type NikodexComment = {
+export type Onedex = {
     id: number;
     content: string;
     author_id: number;

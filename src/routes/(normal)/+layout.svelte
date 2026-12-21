@@ -2,7 +2,7 @@
     import "../../app.css";
     import favicon from "$lib/assets/favicon.png";
     import Link from "$lib/components/Link.svelte";
-    import logo from "$lib/assets/images/logo2.png";
+    import logo from "$lib/assets/images/logo.png";
     import Transition from "$lib/components/Transition.svelte";
     import { beforeNavigate } from "$app/navigation";
     import ProfilePictureIcon from "$lib/assets/images/page/account/oneshotprofilepicture.png";
@@ -240,8 +240,8 @@
 <footer class="bg-white text-black p-4 flex justify-between items-center gap-4">
     <div>
         <p>
-            The Nikodex v2 - A project created by the <a href="https://github.com/Niko-Dex">
-                Nikodex contributors
+            The Onedex - A project created by the <a href="https://github.com/Niko-Dex">
+                Onedex (previously Nikodex) contributors
             </a> on GitHub. Est. 2025
         </p>
         <div>
@@ -250,7 +250,7 @@
         </div>
 
         <details>
-            <summary>Acknowledgements (for assets not created by the Nikodex contributors)</summary>
+            <summary>Acknowledgements (for assets not created by the Onedex contributors)</summary>
             <div class="pl-8">
                 <ul class="list-disc">
                     <li>
@@ -260,11 +260,11 @@
                         Nightmargin.
                     </li>
                     <li>
-                        All Characters belong to their respective owners and artists. We, the
-                        Nikodex team, are very grateful to be able to document all of the Characters
-                        listed on the website. All Characters are, and will be fully credited when
-                        you submit one. If you'd like to edit or remove an entry, you can do so
-                        through the account settings.
+                        All Characters belong to their respective owners and artists. We, the Onedex
+                        team, are very grateful to be able to document all of the Characters listed
+                        on the website. All Characters are, and will be fully credited when you
+                        submit one. If you'd like to edit or remove an entry, you can do so through
+                        the account settings.
                     </li>
                     <li>
                         Terminus TTF font used in the website is licensed under the SIL Open Font
