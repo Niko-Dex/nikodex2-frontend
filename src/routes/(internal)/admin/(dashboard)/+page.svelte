@@ -38,10 +38,10 @@
     <h1 class="h1-txt-size">Welcome, {username}!</h1>
     <p><em>[{description}]</em></p>
     <p>
-        Noik tab to edit the Characters, Users tab to manage current accounts, and Blog tab to edit
-        the blogs. Check Submissions tab for new Characters to accept.
+        Characters tab to edit the Characters, Users tab to manage current accounts, and Blog tab to
+        edit the blogs. Check Submissions tab for new Characters to accept.
     </p>
-    <p>And uhh... that is lol. Happy editing, kbity :3</p>
+    <p>And uhh... that's is lol. Happy editing, kbity :3</p>
 
     <div class="flex flex-col gap-2">
         <h2 class="h2-txt-size bg-white text-black">Current Status</h2>
