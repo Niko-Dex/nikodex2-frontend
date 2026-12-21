@@ -192,7 +192,12 @@
                 </h1>
             </div>
             {#if currentUser}
-                <a class="btn w-full" href={resolve("/account/{currentUser.username}")}>
+                <a
+                    class="btn w-full"
+                    href={resolve("/(normal)/account/[username]", {
+                        username: currentUser.username,
+                    })}
+                >
                     <p class="w-full">Profile</p>
                 </a>
                 <a class="btn w-full" href={resolve("/account/")}>
@@ -208,7 +213,7 @@
             {/if}
             <hr />
             {#if currentUser?.account_type === AccountType.ADMIN}
-                <a class="btn w-full" href={resolve("/admin/")}>
+                <a class="btn w-full" href={resolve("/(internal)/admin")}>
                     <p class="w-full">Admin Dashboard</p>
                 </a>
             {/if}

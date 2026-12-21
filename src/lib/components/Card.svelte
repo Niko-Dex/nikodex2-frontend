@@ -167,8 +167,12 @@
         <div class="img flex flex-col gap-2 bg-black">
             <NikoImage {id} {name} {author} {is_blacklisted}></NikoImage>
 
-            <a class="btn text-center" href={resolve(`/noik/${id}`)}>Expand</a>
-            <a class="btn text-center" href={resolve(`/twm/${id}`)}>TWM View</a>
+            <a class="btn text-center" href={resolve("/(normal)/noik/[id]", { id: id.toString() })}
+                >Expand</a
+            >
+            <a class="btn text-center" href={resolve("/(twm)/twm/[id]", { id: id.toString() })}
+                >TWM View</a
+            >
             {#if edit_allow}
                 <div class="grid grid-cols-2 gap-2">
                     <button
