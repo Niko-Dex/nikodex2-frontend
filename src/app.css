@@ -80,7 +80,10 @@ body {
 @layer components {
     input,
     textarea {
-        @apply bg-black text-white border-1 border-(--theme-color) placeholder:text-gray-500 placeholder:italic focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 disabled:cursor-not-allowed disabled:brightness-70 disabled:bg-gray-900;
+        @apply border border-(--theme-color) bg-black text-white;
+        @apply placeholder:text-gray-500 placeholder:italic;
+        @apply focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500;
+        @apply disabled:cursor-not-allowed disabled:bg-gray-900 disabled:brightness-70;
     }
 
     img {
@@ -92,7 +95,10 @@ body {
     }
 
     select {
-        @apply border-4 border-(--theme-color) bg-black hover:cursor-pointer hover:bg-(--theme-color) hover:text-black p-2 transition duration-200 disabled:cursor-not-allowed disabled:brightness-70 disabled:bg-gray-900;
+        @apply border-4 border-(--theme-color) bg-black p-2;
+        @apply transition duration-200;
+        @apply hover:cursor-pointer hover:bg-(--theme-color) hover:text-black;
+        @apply disabled:cursor-not-allowed disabled:bg-gray-900 disabled:text-white disabled:brightness-70;
     }
 
     .small-txt-size {
@@ -116,7 +122,11 @@ body {
     }
 
     .btn {
-        @apply no-underline border-4 fill-white text-white bg-black border-(--theme-color) px-2 py-1 transition duration-200 hover:bg-(--theme-color) hover:text-black hover:fill-black hover:cursor-pointer disabled:pointer-events-none disabled:brightness-70;
+        @apply border-4 border-(--theme-color) bg-black px-2 py-1;
+        @apply fill-white text-white no-underline;
+        @apply transition duration-200;
+        @apply hover:cursor-pointer hover:bg-(--theme-color) hover:fill-black hover:text-black;
+        @apply disabled:pointer-events-none disabled:brightness-70;
     }
 
     .btn.active {

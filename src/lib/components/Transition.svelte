@@ -16,11 +16,8 @@
     function timerRun(now: number) {
         if (passedInterval > updateInterval) {
             progress = Math.max(
-                Math.min(
-                    progFunc(initProgress, 0.12, delta / 1000),
-                    maxProgress,
-                ),
-                initProgress,
+                Math.min(progFunc(initProgress, 0.12, delta / 1000), maxProgress),
+                initProgress
             );
             passedInterval = 0;
         }
@@ -55,9 +52,9 @@
 </script>
 
 <div
-    class="h-[3px] fixed top-0 z-100 transition-[clip-path, opacity] duration-200 ease-out loading-bar pointer-events-none"
-    style="width: 100%; opacity: {opacity}; clip-path: polygon(0 0, {progress *
-        100}% 0, {progress * 100}% 100%, 0% 100%);"
+    class="h-0.75 fixed top-0 z-100 transition-[clip-path, opacity] duration-200 ease-out loading-bar pointer-events-none"
+    style="width: 100%; opacity: {opacity}; clip-path: polygon(0 0, {progress * 100}% 0, {progress *
+        100}% 100%, 0% 100%);"
 ></div>
 
 <style>
