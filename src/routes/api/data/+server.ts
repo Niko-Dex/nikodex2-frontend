@@ -14,12 +14,18 @@ async function auditNiko(jsonObj: Niko, title: string) {
     formData.append("fields[3]", `Author;${jsonObj.author_name} (${jsonObj.author_id})`);
     formData.append("fields[4]", `Is Pattable;${!jsonObj.is_blacklisted}`);
 
-    const b_res = await fetch(`${env.BOT_SERVER_URL}/audit`, {
-        method: "POST",
-        body: formData,
-    });
-    if (!b_res.ok) {
-        console.log(`Error while auditing.. ${await b_res.text()}`);
+    try {
+        const b_res = await fetch(`${env.BOT_SERVER_URL}/audit`, {
+            method: "POST",
+            body: formData,
+        });
+        if (!b_res.ok) {
+            throw new Error(`Error while auditing: ${await b_res.text()}`);
+        }
+    } catch (e) {
+        throw new Error(
+            `Error while processing request to auditor: ${e instanceof Error ? e.message : "Unknown error"}`
+        );
     }
 }
 
