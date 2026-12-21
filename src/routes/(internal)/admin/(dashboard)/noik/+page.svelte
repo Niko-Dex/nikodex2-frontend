@@ -1,5 +1,6 @@
 <script lang="ts">
     import { onMount } from "svelte";
+    import { resolve } from "$app/paths";
     import FileUpload from "$lib/components/FileUpload.svelte";
     import PageChanger from "$lib/components/PageChanger.svelte";
     import { SvelteSet } from "svelte/reactivity";
@@ -28,6 +29,8 @@
     let usernameToSearchFor = $state("");
     let currentUsers: User[] = $state([]);
     let manualAuthorName = $state("");
+
+    let viewingImageId: number | null = $state(null);
 
     function startEdit(row: (typeof apiData)[number]) {
         editMode[row.id] = true;
@@ -238,13 +241,12 @@
                             <span>{noik.id}</span>
                         </td>
                         <td class="px-3 py-2">
-                            <span>
-                                <CharacterSelector
-                                    characterSelector={true}
-                                    bind:value={noik.type}
-                                    disabled={!editMode[noik.id]}
-                                />
-                            </span>
+                            <span class="lg:hidden">Type:</span>
+                            <CharacterSelector
+                                characterSelector={true}
+                                bind:value={noik.type}
+                                disabled={!editMode[noik.id]}
+                            />
                         </td>
                         <td class="px-3 py-2">
                             <span class="lg:hidden">Name:</span>
@@ -252,7 +254,7 @@
                                 type="text"
                                 disabled={!editMode[noik.id]}
                                 bind:value={noik.name}
-                                class="w-full min-w-[80px]"
+                                class="w-full min-w-20"
                             />
                         </td>
                         <td class="px-3 py-2 flex flex-col gap-2">
@@ -263,9 +265,14 @@
                                 bind:elm={editImage[noik.id]}
                                 min_width={200}
                             />
-                            <a href="/api/image?id={noik.id}" target="_blank" class="btn w-fit">
+                            <button
+                                class="btn w-fit"
+                                onclick={() => {
+                                    viewingImageId = noik.id;
+                                }}
+                            >
                                 View image
-                            </a>
+                            </button>
                         </td>
                         <td class="px-3 py-2">
                             <span class="lg:hidden">Author:</span>
@@ -293,7 +300,7 @@
                                 type="text"
                                 disabled={!editMode[noik.id]}
                                 bind:value={noik.description}
-                                class="w-full min-w-[100px]"
+                                class="w-full min-w-25"
                             />
                         </td>
                         <td class="px-3 py-2">
@@ -301,7 +308,7 @@
                             <textarea
                                 disabled={!editMode[noik.id]}
                                 bind:value={noik.full_desc}
-                                class="w-full min-w-[400px]"
+                                class="w-full min-w-100"
                             ></textarea>
                         </td>
                         <td class="px-3 py-2">
@@ -388,6 +395,36 @@
     />
 </div>
 
+{#if viewingImageId != null}
+    <PopupBox expanded={false}>
+        <div class="flex flex-col gap-4">
+            <p>Image for Nikosona ID {viewingImageId}</p>
+            <img
+                src={`/api/image?id=${viewingImageId}`}
+                alt="Loading"
+                class="w-full non-pixelated"
+                draggable="true"
+                fetchpriority="low"
+            />
+            <a
+                href={resolve(`/api/image?id=${viewingImageId}`)}
+                target="_blank"
+                class="btn w-full text-center"
+            >
+                Open in new tab
+            </a>
+            <button
+                class="btn w-full"
+                onclick={() => {
+                    viewingImageId = null;
+                }}
+            >
+                Close
+            </button>
+        </div>
+    </PopupBox>
+{/if}
+
 {#if editAbilitiesRow != null}
     <PopupBox expanded={true}>
         <div class="flex justify-between items-center gap-4">
@@ -422,7 +459,7 @@
                 >
                     <tr>
                         <th class="px-3 py-2">Abilities</th>
-                        <th class="px-3 py-2 w-[128px] max-w-[128px]">Action</th>
+                        <th class="px-3 py-2 w-32 max-w-32">Action</th>
                     </tr>
                 </thead>
                 <tbody>
