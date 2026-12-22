@@ -146,7 +146,7 @@
                 <h1 class="h1-txt-size">
                     {data.cnt?.padStart(3, "0") ?? "[unknown]"}
                 </h1>
-                <p>Nikosona(s) catalogged</p>
+                <p>Character(s) catalogged</p>
             </div>
             <div class="flex flex-col justify-center items-center">
                 <h1 class="h1-txt-size">
