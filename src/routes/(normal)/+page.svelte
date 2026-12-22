@@ -61,14 +61,14 @@
     <h1 class="h0-txt-size bg-black w-fit p-2 mx-4 text-center">
         Explore the World of OneShot-sonas!
     </h1>
-    <p class="bg-black px-2 mx-4">Like a PokeDex for OneShot-sonas (Gotta Catch 'Em All!)</p>
+    <p class="bg-black px-2 mx-4">Pet your local cat. You'll never know if you'll see them again.</p>
 </section>
 <section class="w-full relative flex justify-center p-4">
     <div class="max-w-300 w-300 flex flex-col gap-4">
         <h1 class="h1-txt-size">What <em>is</em> the Onedex?</h1>
         <p>
-            Onedex is a website documenting the custom "Sonas" of OneShot characters that the
-            OneShot Community have created. This website aims to explains each one of them, their
+            Onedex, formerly the Nikodex, is a website documenting the custom "Sonas" of OneShot characters that the
+            OneShot Community have created. Ranging from Nikos to Alulas and more! This website aims to explains each one of them, their
             backstory, lore, creation, and abilities. Depending on the user, each ability might be
             different.
         </p>
