@@ -65,7 +65,7 @@
         </div>
         <AllowPatsComponent bind:is_blacklisted />
         <div>
-            <span>Image of Nikosona</span>
+            <span>Image of Character</span>
             <FileUpload name="file" accept="image/*" required={true} />
         </div>
         <input class="min-w-full btn" type="submit" value="Submit!" />
